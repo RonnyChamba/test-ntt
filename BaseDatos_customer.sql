@@ -1,0 +1,15 @@
+
+CREATE DATABASE customer_db;
+DROP TABLE IF EXISTS customers;
+CREATE TABLE customers (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    gender VARCHAR(20),
+    identification VARCHAR(20) UNIQUE NOT NULL,
+    address VARCHAR(200),
+    phone VARCHAR(20),
+    password VARCHAR(100) NOT NULL,
+    status BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
